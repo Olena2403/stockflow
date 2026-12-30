@@ -1,0 +1,51 @@
+[importlinter]
+root_package = app
+
+[importlinter:contract:core]
+name = Ядро не залежить від модулів
+type = forbidden
+source_modules = app.core
+forbidden_modules = app.modules
+
+[importlinter:contract:auth]
+name = auth не залежить від інших модулів
+type = forbidden
+source_modules = app.modules.auth
+forbidden_modules =
+    app.modules.catalog
+    app.modules.inventory
+    app.modules.reports
+    app.modules.audit
+
+[importlinter:contract:catalog]
+name = catalog не залежить від inventory і reports
+type = forbidden
+source_modules = app.modules.catalog
+forbidden_modules =
+    app.modules.inventory
+    app.modules.reports
+    app.modules.auth.service
+    app.modules.auth.router
+
+[importlinter:contract:inventory]
+name = inventory звертається до інших модулів лише через interfaces
+type = forbidden
+source_modules = app.modules.inventory
+forbidden_modules =
+    app.modules.reports
+    app.modules.catalog.service
+    app.modules.catalog.router
+    app.modules.auth.service
+    app.modules.auth.router
+
+[importlinter:contract:reports]
+name = reports лише читає через interfaces
+type = forbidden
+source_modules = app.modules.reports
+forbidden_modules =
+    app.modules.inventory.service
+    app.modules.inventory.router
+    app.modules.catalog.service
+    app.modules.catalog.router
+    app.modules.auth.service
+    app.modules.auth.router
