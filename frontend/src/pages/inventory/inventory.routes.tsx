@@ -12,8 +12,8 @@ export const routes: RouteDef[] = [
 ];
 
 export const nav: NavItem[] = [
-  { to: "/stock", label: "Залишки", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 20, icon: "▥" },
-  { to: "/operations/new", label: "Нова операція", roles: ["ADMIN", "STOREKEEPER"], order: 30, icon: "+" },
-  { to: "/operations", label: "Журнал операцій", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 40, icon: "≡" },
-  { to: "/reservations", label: "Резерви", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 50, icon: "◷" },
+  { to: "/stock", label: "Залишки", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 20 },
+  { to: "/operations/new", label: "Нова операція", roles: ["ADMIN", "STOREKEEPER"], order: 30 },
+  { to: "/operations", label: "Журнал операцій", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 40 },
+  { to: "/reservations", label: "Резерви", roles: ["ADMIN", "MANAGER", "STOREKEEPER"], order: 50 },
 ];

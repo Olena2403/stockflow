@@ -30,31 +30,29 @@ export function LoginPage() {
 
   return (
     <div className="login-page">
-      <div className="login-art">
-        <div className="brand big">
-          <img src="/favicon.svg" alt="" width={44} height={44} />
-          <span>StockFlow</span>
+      <div className="login-box">
+        <div className="brand">
+          <img src="/favicon.svg" alt="" width={36} height={36} />
+          <span>STOCK<b>FLOW</b></span>
         </div>
-        <h2>Залишки, надходження, переміщення й резерви — в одному місці</h2>
-        <p>Облік товарів на кількох складах для комірників, менеджерів і адміністратора.</p>
+        <p className="login-tagline">Облік товарів на складах</p>
+        <form className="login-card" onSubmit={submit}>
+          <h1>Вхід до системи</h1>
+          <label className="field">
+            <span>Електронна пошта</span>
+            <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@test.ua" required autoFocus />
+          </label>
+          <label className="field">
+            <span>Пароль</span>
+            <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+          </label>
+          <ErrorBox error={error} />
+          <button className="btn btn-primary wide" disabled={busy}>
+            {busy ? "Вхід…" : "Увійти"}
+          </button>
+          <p className="muted small hint">Демо: admin@test.ua, manager@test.ua, keeper@test.ua · пароль password123</p>
+        </form>
       </div>
-      <form className="login-card" onSubmit={submit}>
-        <h1>Вхід</h1>
-        <p className="muted">Увійдіть за робочою поштою</p>
-        <label className="field">
-          <span>Електронна пошта</span>
-          <input type="email" value={email} onChange={(e) => setEmail(e.target.value)} placeholder="name@test.ua" required autoFocus />
-        </label>
-        <label className="field">
-          <span>Пароль</span>
-          <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
-        </label>
-        <ErrorBox error={error} />
-        <button className="btn btn-primary wide" disabled={busy}>
-          {busy ? "Вхід…" : "Увійти"}
-        </button>
-        <p className="muted small hint">Демо: admin@test.ua, manager@test.ua, keeper@test.ua · пароль password123</p>
-      </form>
     </div>
   );
 }

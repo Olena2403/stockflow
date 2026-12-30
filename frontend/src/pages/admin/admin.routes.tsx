@@ -8,6 +8,6 @@ export const routes: RouteDef[] = [
 ];
 
 export const nav: NavItem[] = [
-  { to: "/users", label: "Користувачі", roles: ["ADMIN"], order: 80, icon: "☺" },
-  { to: "/audit", label: "Журнал дій", roles: ["ADMIN"], order: 90, icon: "☰" },
+  { to: "/users", label: "Користувачі", roles: ["ADMIN"], order: 80 },
+  { to: "/audit", label: "Журнал дій", roles: ["ADMIN"], order: 90 },
 ];

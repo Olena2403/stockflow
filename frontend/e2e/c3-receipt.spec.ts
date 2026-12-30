@@ -17,6 +17,6 @@ test("С-3: комірник оформлює надходження", async ({ 
   await expect(page.locator(".success-box")).toContainText("Надходження");
   expect(await available(page, "Центральний склад", "EL-002")).toBe(before + 25);
 
-  await page.locator(".sidebar").getByRole("link", { name: "Журнал операцій" }).click();
+  await page.locator(".topnav").getByRole("link", { name: "Журнал операцій" }).click();
   await expect(page.getByRole("row").nth(1)).toContainText("Надходження");
 });

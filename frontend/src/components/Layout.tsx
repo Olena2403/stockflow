@@ -10,34 +10,26 @@ export function Layout() {
   const items = nav.filter((n) => n.roles.includes(user.role));
   return (
     <div className="shell">
-      <aside className="sidebar">
-        <div className="brand">
-          <img src="/favicon.svg" alt="" width={30} height={30} />
-          <span>StockFlow</span>
-        </div>
-        <nav>
-          {items.map((n) => (
-            <NavLink key={n.to} to={n.to} end className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}>
-              <span className="nav-icon" aria-hidden>{n.icon}</span>
-              {n.label}
-            </NavLink>
-          ))}
-        </nav>
-        <div className="sidebar-foot muted">Облік товарів на складах</div>
-      </aside>
-      <div className="main">
-        <header className="topbar">
-          <div />
+      <header className="topbar">
+        <div className="topbar-inner">
+          <div className="brand">
+            <img src="/favicon.svg" alt="" width={26} height={26} />
+            <span>STOCK<b>FLOW</b></span>
+          </div>
+          <nav className="topnav">
+            {items.map((n) => (
+              <NavLink key={n.to} to={n.to} end className={({ isActive }) => (isActive ? "nav-item active" : "nav-item")}>
+                {n.label}
+              </NavLink>
+            ))}
+          </nav>
           <div className="topbar-right">
             <div className="user-chip">
-              <div className="avatar">{user.full_name.split(" ").map((p) => p[0]).slice(0, 2).join("")}</div>
-              <div>
-                <div className="user-name">{user.full_name}</div>
-                <div className="muted small">{ROLE_LABEL[user.role]}</div>
-              </div>
+              <div className="user-name">{user.full_name}</div>
+              <div className="user-role">{ROLE_LABEL[user.role]}</div>
             </div>
             <button
-              className="btn btn-ghost"
+              className="btn btn-ghost btn-sm"
               onClick={() => {
                 logout();
                 navigate("/login");
@@ -46,11 +38,11 @@ export function Layout() {
               Вийти
             </button>
           </div>
-        </header>
-        <main className="content">
-          <Outlet />
-        </main>
-      </div>
+        </div>
+      </header>
+      <main className="content">
+        <Outlet />
+      </main>
     </div>
   );
 }

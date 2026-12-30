@@ -12,8 +12,8 @@ export function DashboardPage() {
   return (
     <>
       <PageHeader
-        title={`Вітаємо, ${user!.full_name.split(" ")[0]}`}
-        subtitle="Стан складів на зараз"
+        title="Огляд складів"
+        subtitle={`Стан на ${new Date().toLocaleString("uk-UA", { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" })}`}
         actions={user!.role !== "MANAGER" && <Link className="btn btn-primary" to="/operations/new">Нова операція</Link>}
       />
       <ErrorBox error={summary.error} />

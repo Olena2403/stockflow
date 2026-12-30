@@ -15,7 +15,6 @@ export interface NavItem {
   label: string;
   roles: Role[];
   order: number;
-  icon: string;
 }
 
 type RouteModule = { routes?: RouteDef[]; nav?: NavItem[] };
